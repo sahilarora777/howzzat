@@ -1,0 +1,72 @@
+🚀 Enhanced Website Design Prompt for SayHowzzat
+🎯 Core Objectives
+(Same as original, with added emphasis on immersive visuals)
+
+3D Interactive Element: Central animated cricket ball with water splash effect
+
+Trending UI/UX: Glassmorphism, micro-interactions, and dynamic gradients
+
+No Grass Clichés: Abstract/sporty digital backdrop (e.g., particle effects or geometric patterns)
+
+✨ Homepage Revamp with 3D Animation
+Hero Section:
+
+3D Cricket Ball Centerpiece:
+
+Default State: Floating red cricket ball (semi-transparent gloss finish) with subtle glow.
+
+Hover Effect: Ball "splashes" water droplets in 360° around the screen (CSS/JS animation). Droplets morph into:
+
+Booking slots ("Book Now" tags)
+
+Sport icons (cricket, football, bowling machine)
+
+Discount badges (e.g., "10% Off Early Birds")
+
+Post-Hover: Droplets fade into a dynamic gradient mesh (color shifts between brand colors).
+
+Modern UI Touches:
+
+Background: Animated particle.js network (no grass/field imagery).
+
+Call-to-Action: "Book Your Slot" button with magnetic cursor effect.
+
+Stats Ticker: Live counters (e.g., "1,248+ Bookings This Month").
+
+🖥 Suggested Tech Stack for 3D Effects
+Ball Animation: Three.js + GSAP for splash physics.
+
+Water Droplets: Canvas API or Lottie for lightweight rendering.
+
+Background: WebGL particles or SVG noise filter for depth.
+
+🎨 Attractive Design Elements to Add
+Micro-Interactions:
+
+Hovering on academy cards makes player silhouettes "run" across the card.
+
+Booking calendar slots pulse when available.
+
+Color Scheme:
+
+Primary: Bold red (ball) + electric blue (water).
+
+Secondary: Dark mode-friendly gradients (#0F172A → #1E293B).
+
+Typography:
+
+Headings: "Poppins" (semi-bold) with slight letter spacing.
+
+Body: "Inter" for readability.
+
+📱 Mobile Adaptation
+3D Ball: Replace hover with tap (splash triggers on click).
+
+Simplified Splash: Fewer droplets for performance.
+
+🌟 Bonus Trending Features
+Scroll-Triggered Animation: Ball rotates as user scrolls.
+
+Audio Feedback: Subtle "whoosh" on droplet splash (toggleable).
+
+Dark/Light Mode: Auto-switch based on time of day.

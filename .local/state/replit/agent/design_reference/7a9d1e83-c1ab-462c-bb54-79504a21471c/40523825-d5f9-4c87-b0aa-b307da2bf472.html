@@ -1,0 +1,609 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayHowzzat - Premium Cricket Academy | Book Your Session Today</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cricket-green': '#00C851',
+                        'cricket-orange': '#FF4500',
+                        'cricket-yellow': '#FFD700',
+                        'deep-navy': '#0F172A',
+                        'charcoal': '#1E293B'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 2s infinite',
+                        'bounce-slow': 'bounce 2s infinite'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .enhanced-image {
+            filter: saturate(1.2) contrast(1.15) brightness(1.05);
+            transition: all 0.3s ease;
+        }
+        
+        .enhanced-image:hover {
+            filter: saturate(1.3) contrast(1.2) brightness(1.1);
+            transform: scale(1.02);
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glassmorphism-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(135deg, #00C851 0%, #FF4500 50%, #FFD700 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .facility-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+        
+        .magnetic-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-deep-navy text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glassmorphism-dark">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-cricket-green to-cricket-orange rounded-full flex items-center justify-center">
+                        <i class="fas fa-cricket-bat-ball text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-poppins font-bold text-white">SayHowzzat</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-white hover:text-cricket-green transition-colors">Home</a>
+                    <a href="#facilities" class="text-white hover:text-cricket-green transition-colors">Facilities</a>
+                    <a href="#booking" class="text-white hover:text-cricket-green transition-colors">Book Now</a>
+                    <a href="#contact" class="text-white hover:text-cricket-green transition-colors">Contact</a>
+                </div>
+                
+                <a href="https://wa.me/918013088898" class="bg-cricket-green hover:bg-green-600 px-6 py-2 rounded-full text-white font-semibold transition-all magnetic-btn">
+                    <i class="fab fa-whatsapp mr-2"></i>Book Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Facility Slider -->
+    <section id="home" class="facility-slider relative">
+        <!-- Slide 1: Indoor Cricket Pitch -->
+        <div class="slide active">
+            <!-- Enhanced indoor cricket pitch view with green turf color boost -->
+            <div class="absolute inset-0 bg-cover bg-center enhanced-image" 
+                 style="background-image: url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/80 via-transparent to-deep-navy/60"></div>
+        </div>
+        
+        <!-- Slide 2: Bowling Machine Setup -->
+        <div class="slide">
+            <!-- Bowling machine setup with improved contrast and lighting -->
+            <div class="absolute inset-0 bg-cover bg-center enhanced-image" 
+                 style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/80 via-transparent to-deep-navy/60"></div>
+        </div>
+        
+        <!-- Slide 3: Full Facility Overview -->
+        <div class="slide">
+            <!-- Full facility panoramic view with enhanced colors -->
+            <div class="absolute inset-0 bg-cover bg-center enhanced-image" 
+                 style="background-image: url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/80 via-transparent to-deep-navy/60"></div>
+        </div>
+
+        <!-- Hero Content Overlay -->
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-6 max-w-6xl mx-auto">
+                <div class="glassmorphism rounded-3xl p-8 md:p-12 mb-8">
+                    <h1 class="text-5xl md:text-7xl font-poppins font-bold mb-6 animate-float">
+                        <span class="text-cricket-green">Say</span><span class="text-cricket-orange">Howzzat</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-200 font-light">
+                        Premium Cricket Academy & Training Facility
+                    </p>
+                    <p class="text-lg md:text-xl mb-8 text-gray-300">
+                        Professional Indoor Cricket • Bowling Machines • Expert Coaching
+                    </p>
+                    
+                    <!-- Live Stats Ticker -->
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <div class="glassmorphism rounded-xl px-6 py-3 text-center">
+                            <div class="text-2xl font-bold text-cricket-yellow" data-bind="bookings.thisMonth">1,248+</div>
+                            <div class="text-sm text-gray-300">Bookings This Month</div>
+                        </div>
+                        <div class="glassmorphism rounded-xl px-6 py-3 text-center">
+                            <div class="text-2xl font-bold text-cricket-green" data-bind="facilities.available">5</div>
+                            <div class="text-sm text-gray-300">Cricket Nets Available</div>
+                        </div>
+                        <div class="glassmorphism rounded-xl px-6 py-3 text-center">
+                            <div class="text-2xl font-bold text-cricket-orange" data-bind="rating.average">4.9★</div>
+                            <div class="text-sm text-gray-300">Customer Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-cricket-green hover:bg-green-600 px-8 py-4 rounded-full text-white font-semibold text-lg transition-all magnetic-btn shadow-lg"
+                            data-event="click:handleBookingOpen">
+                        <i class="fas fa-calendar mr-2"></i>Book Your Slot
+                    </button>
+                    <button class="glassmorphism hover:bg-white/20 px-8 py-4 rounded-full text-white font-semibold text-lg transition-all magnetic-btn border-white/30"
+                            data-event="click:handleFacilityTour">
+                        <i class="fas fa-play mr-2"></i>Virtual Tour
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+            <button class="w-3 h-3 rounded-full bg-cricket-green slider-dot active" data-slide="0"></button>
+            <button class="w-3 h-3 rounded-full bg-white/50 slider-dot" data-slide="1"></button>
+            <button class="w-3 h-3 rounded-full bg-white/50 slider-dot" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Booking Section with Pricing Calculator -->
+    <section id="booking" class="py-20 bg-gradient-to-br from-charcoal to-deep-navy relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold mb-6">
+                    <span class="text-cricket-orange">Book</span> Your <span class="text-cricket-green">Session</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Choose from single sessions or membership packages. All bookings include professional bowling machine access.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Single Sessions -->
+                <div class="glassmorphism rounded-2xl p-8 text-center hover:scale-105 transition-all duration-300">
+                    <div class="w-16 h-16 bg-cricket-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold mb-4 text-cricket-green">Single Sessions</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>5 Overs</span>
+                            <span class="font-bold text-cricket-yellow">₹150</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>10 Overs</span>
+                            <span class="font-bold text-cricket-yellow">₹250</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>20 Overs</span>
+                            <span class="font-bold text-cricket-yellow">₹400</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span>40 Overs</span>
+                            <span class="font-bold text-cricket-yellow">₹550</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-cricket-green hover:bg-green-600 py-3 rounded-xl text-white font-semibold transition-all magnetic-btn"
+                            data-event="click:handleSingleBooking">
+                        Book Single Session
+                    </button>
+                </div>
+
+                <!-- Group Packages -->
+                <div class="glassmorphism rounded-2xl p-8 text-center hover:scale-105 transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-cricket-orange px-4 py-1 rounded-full text-sm font-bold">
+                        POPULAR
+                    </div>
+                    <div class="w-16 h-16 bg-cricket-orange rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold mb-4 text-cricket-orange">Group Packages</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>4 Friends (2 hrs)</span>
+                            <span class="font-bold text-cricket-yellow">₹800</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>Team Practice (3 hrs)</span>
+                            <span class="font-bold text-cricket-yellow">₹1200</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span>Tournament Prep</span>
+                            <span class="font-bold text-cricket-yellow">₹2000</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-cricket-orange hover:bg-orange-600 py-3 rounded-xl text-white font-semibold transition-all magnetic-btn"
+                            data-event="click:handleGroupBooking">
+                        Book Group Session
+                    </button>
+                </div>
+
+                <!-- Membership -->
+                <div class="glassmorphism rounded-2xl p-8 text-center hover:scale-105 transition-all duration-300">
+                    <div class="w-16 h-16 bg-cricket-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-crown text-deep-navy text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-poppins font-bold mb-4 text-cricket-yellow">Memberships</h3>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>Weekly (7 days)</span>
+                            <span class="font-bold text-cricket-yellow">₹1500</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/10">
+                            <span>Monthly</span>
+                            <span class="font-bold text-cricket-yellow">₹4500</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span>Annual (Save 30%)</span>
+                            <span class="font-bold text-cricket-yellow">₹35,000</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-cricket-yellow hover:bg-yellow-500 py-3 rounded-xl text-deep-navy font-semibold transition-all magnetic-btn"
+                            data-event="click:handleMembershipBooking">
+                        Get Membership
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real-time Availability Calendar -->
+            <div class="mt-16 max-w-4xl mx-auto">
+                <div class="glassmorphism rounded-2xl p-8">
+                    <h3 class="text-2xl font-poppins font-bold mb-6 text-center">Today's Availability</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <!-- @MAP: timeSlots.map(slot => ( -->
+                        <div class="text-center p-3 rounded-xl glassmorphism hover:bg-cricket-green/20 cursor-pointer transition-all"
+                             data-mock="true" data-bind="slot.time">
+                            <div class="font-semibold">9:00 AM</div>
+                            <div class="text-sm text-cricket-green">Available</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl glassmorphism hover:bg-cricket-green/20 cursor-pointer transition-all"
+                             data-mock="true">
+                            <div class="font-semibold">10:30 AM</div>
+                            <div class="text-sm text-cricket-green">Available</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl bg-cricket-orange/20 cursor-not-allowed"
+                             data-mock="true">
+                            <div class="font-semibold">12:00 PM</div>
+                            <div class="text-sm text-cricket-orange">Booked</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl glassmorphism hover:bg-cricket-green/20 cursor-pointer transition-all"
+                             data-mock="true">
+                            <div class="font-semibold">2:00 PM</div>
+                            <div class="text-sm text-cricket-green">Available</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl glassmorphism hover:bg-cricket-green/20 cursor-pointer transition-all"
+                             data-mock="true">
+                            <div class="font-semibold">4:30 PM</div>
+                            <div class="text-sm text-cricket-green">Available</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl glassmorphism hover:bg-cricket-green/20 cursor-pointer transition-all"
+                             data-mock="true">
+                            <div class="font-semibold">6:00 PM</div>
+                            <div class="text-sm text-cricket-green">Available</div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/918013088898" 
+           class="fixed bottom-6 right-6 bg-cricket-green hover:bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl shadow-lg z-50 animate-bounce-slow">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </section>
+
+    <!-- Facilities Showcase -->
+    <section id="facilities" class="py-20 bg-deep-navy">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-poppins font-bold mb-6">
+                    World-Class <span class="text-cricket-green">Facilities</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Experience cricket like never before with our state-of-the-art indoor facilities
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Professional Cricket Nets -->
+                <div class="glassmorphism rounded-2xl overflow-hidden hover:scale-105 transition-all duration-300">
+                    <!-- Professional indoor cricket pitch with enhanced green turf contrast -->
+                    <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                         alt="Professional cricket nets with enhanced turf" 
+                         class="w-full h-48 object-cover enhanced-image" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold mb-3 text-cricket-green">Professional Cricket Nets</h3>
+                        <p class="text-gray-300 mb-4">
+                            5 premium indoor cricket nets with artificial turf and professional lighting
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-green mr-2"></i>22-yard full length</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-green mr-2"></i>Safety netting</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-green mr-2"></i>LED lighting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bowling Machines -->
+                <div class="glassmorphism rounded-2xl overflow-hidden hover:scale-105 transition-all duration-300">
+                    <!-- Bowling machine action shots with improved lighting -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                         alt="Professional bowling machine" 
+                         class="w-full h-48 object-cover enhanced-image" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold mb-3 text-cricket-orange">Advanced Bowling Machines</h3>
+                        <p class="text-gray-300 mb-4">
+                            State-of-the-art bowling machines with variable speed and swing control
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-orange mr-2"></i>Variable speed control</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-orange mr-2"></i>Swing & seam options</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-orange mr-2"></i>Auto-feed system</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Practice Areas -->
+                <div class="glassmorphism rounded-2xl overflow-hidden hover:scale-105 transition-all duration-300">
+                    <!-- Practice session action shots with dynamic adjustments -->
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                         alt="Cricket practice session" 
+                         class="w-full h-48 object-cover enhanced-image" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold mb-3 text-cricket-yellow">Dedicated Practice Areas</h3>
+                        <p class="text-gray-300 mb-4">
+                            Specialized zones for batting, bowling, and fielding practice
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-yellow mr-2"></i>Batting cages</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-yellow mr-2"></i>Bowling run-ups</li>
+                            <li class="flex items-center"><i class="fas fa-check text-cricket-yellow mr-2"></i>Fielding zones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-charcoal to-deep-navy">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-poppins font-bold mb-6">
+                        Visit <span class="text-cricket-green">SayHowzzat</span>
+                    </h2>
+                    <p class="text-xl text-gray-300">
+                        Located in the heart of Hisar, easily accessible and open 7 days a week
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Contact Information -->
+                    <div class="glassmorphism rounded-2xl p-8">
+                        <h3 class="text-2xl font-poppins font-bold mb-6 text-cricket-orange">Get in Touch</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-cricket-green rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cricket-green mb-1">Location</h4>
+                                    <p class="text-gray-300">Opposite HDFC Bank, Jindal Chowk, Hisar</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-cricket-orange rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cricket-orange mb-1">Phone</h4>
+                                    <p class="text-gray-300">+91 80130 88898</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-cricket-yellow rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-deep-navy"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-cricket-yellow mb-1">Hours</h4>
+                                    <p class="text-gray-300">Daily: 9:00 AM - 10:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <h4 class="font-semibold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://instagram.com/sayhouzzat" class="w-10 h-10 bg-cricket-green rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://facebook.com/sayhouzzat" class="w-10 h-10 bg-cricket-orange rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                                <a href="https://youtube.com/sayhouzzat" class="w-10 h-10 bg-cricket-yellow rounded-full flex items-center justify-center text-deep-navy hover:scale-110 transition-transform">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map or Facility Image -->
+                    <div class="glassmorphism rounded-2xl p-8">
+                        <h3 class="text-2xl font-poppins font-bold mb-6 text-cricket-green">Find Us</h3>
+                        <!-- Facility entrance and branding showcase -->
+                        <img src="https://pixabay.com/get/gaed3d6eb014c6fd85f3314c9e6285051cb68cbe92e18c694941db47cd80afd29ec80aa94ea2107a70b1e9d3dad29d74b1a35aa6b4a2899e9001856dfa21ca22e_1280.jpg" 
+                             alt="SayHowzzat facility entrance" 
+                             class="w-full h-64 object-cover rounded-xl enhanced-image mb-6" />
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Distance from city center:</span>
+                                <span class="font-semibold text-cricket-green">2.5 km</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Parking available:</span>
+                                <span class="font-semibold text-cricket-green">Free</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Public transport:</span>
+                                <span class="font-semibold text-cricket-green">Bus stop nearby</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Book Button -->
+                <div class="text-center mt-12">
+                    <a href="https://wa.me/918013088898" 
+                       class="inline-flex items-center bg-gradient-to-r from-cricket-green to-cricket-orange hover:from-green-600 hover:to-orange-600 px-8 py-4 rounded-full text-white font-semibold text-lg transition-all magnetic-btn shadow-2xl">
+                        <i class="fab fa-whatsapp mr-3 text-xl"></i>
+                        Book on WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-navy border-t border-white/10 py-8">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-gradient-to-r from-cricket-green to-cricket-orange rounded-full flex items-center justify-center">
+                        <i class="fas fa-cricket-bat-ball text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold">SayHowzzat</h3>
+                </div>
+                <p class="text-gray-400 mb-4">Premium Cricket Academy & Training Facility</p>
+                <p class="text-gray-500 text-sm">© 2024 SayHowzzat. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        // Facility Image Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+                dot.classList.toggle('bg-cricket-green', i === index);
+                dot.classList.toggle('bg-white/50', i !== index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance slides every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // Manual slide navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // TODO: Implement business logic for booking system
+        // TODO: Add API calls for real-time availability
+        // TODO: Implement payment gateway integration
+        // TODO: Add form validation and submission handling
+        
+        console.log('SayHowzzat facility showcase loaded with enhanced images');
+    })();
+    </script>
+</body>
+</html>

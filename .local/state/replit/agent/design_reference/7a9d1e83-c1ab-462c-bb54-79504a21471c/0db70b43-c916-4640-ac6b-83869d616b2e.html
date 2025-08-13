@@ -1,0 +1,715 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayHowzzat - Premium Cricket Academy Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cricket-red': '#B71C1C',
+                        'deep-charcoal': '#0A0A0A',
+                        'golden-light': '#FFD700',
+                        'spotlight-white': '#FFFFFF',
+                        'cricket-red-dark': '#8B0000',
+                        'charcoal-light': '#1A1A1A'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'opensans': ['Open Sans', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'bounce-gentle': 'bounce-gentle 2s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px #FFD700' },
+                            '100%': { boxShadow: '0 0 40px #FFD700, 0 0 60px #FFD700' }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' }
+                        },
+                        'bounce-gentle': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(45deg, #B71C1C, #FFD700, #0A0A0A);
+            background-size: 300% 300%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .stadium-lights {
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+        }
+        
+        .ball-shadow {
+            filter: drop-shadow(0 15px 35px rgba(183, 28, 28, 0.4));
+        }
+        
+        .magnetic-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .magnetic-hover:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 20px 40px rgba(183, 28, 28, 0.3);
+        }
+        
+        .facility-card:hover .player-silhouette {
+            animation: run-across 1.5s ease-in-out;
+        }
+        
+        @keyframes run-across {
+            0% { transform: translateX(-100px) scale(0.8); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100px) scale(0.8); opacity: 0; }
+        }
+        
+        .booking-slot.available {
+            animation: pulse-available 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-available {
+            0%, 100% { background-color: rgba(255, 215, 0, 0.2); }
+            50% { background-color: rgba(255, 215, 0, 0.4); }
+        }
+    </style>
+</head>
+<body class="bg-deep-charcoal text-spotlight-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-cricket-red rounded-full flex items-center justify-center">
+                        <i class="fas fa-baseball-ball text-spotlight-white text-lg"></i>
+                    </div>
+                    <span class="font-montserrat font-extrabold text-2xl text-golden-light">SayHowzzat</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#academies" class="font-opensans font-medium hover:text-golden-light transition-colors">Academies</a>
+                    <a href="#booking" class="font-opensans font-medium hover:text-golden-light transition-colors">Book Now</a>
+                    <a href="#facilities" class="font-opensans font-medium hover:text-golden-light transition-colors">Facilities</a>
+                    <a href="#contact" class="font-opensans font-medium hover:text-golden-light transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-golden-light text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Cricket Scene -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- @FUNCTIONALITY: This section requires Three.js implementation for 3D cricket ball and wickets animation -->
+        <!-- Stadium Background with Dramatic Lighting -->
+        <!-- Premium cricket stadium with dramatic floodlights and atmospheric fog -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+             style="background-image: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+        </div>
+        
+        <!-- Stadium Lights Overlay -->
+        <div class="absolute inset-0 stadium-lights"></div>
+        
+        <!-- Particle Background (would be implemented with particles.js) -->
+        <!-- @FUNCTIONALITY: Implement particle.js network animation for dynamic background -->
+        <div id="particles-container" class="absolute inset-0"></div>
+        
+        <!-- 3D Cricket Scene Container -->
+        <div class="relative z-10 text-center">
+            <!-- @FUNCTIONALITY: Three.js 3D cricket ball with realistic leather texture and seam details -->
+            <!-- @STATE: ballAnimation:boolean = false, impactTriggered:boolean = false -->
+            <div id="cricket-ball-3d" class="relative mx-auto mb-8 w-32 h-32 cursor-pointer" data-event="click:triggerImpact">
+                <!-- Placeholder for 3D cricket ball - replace with Three.js implementation -->
+                <div class="w-32 h-32 bg-cricket-red rounded-full animate-float ball-shadow relative overflow-hidden">
+                    <div class="absolute inset-2 bg-gradient-to-br from-cricket-red-dark to-cricket-red rounded-full"></div>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-24 bg-spotlight-white rounded-full opacity-80"></div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black opacity-20 rounded-full"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-spotlight-white via-transparent to-transparent opacity-30 rounded-full"></div>
+                </div>
+                
+                <!-- @FUNCTIONALITY: Water droplet splash effect using Canvas API or Lottie -->
+                <div id="splash-container" class="absolute inset-0 pointer-events-none">
+                    <!-- Droplets will be dynamically generated here -->
+                </div>
+            </div>
+            
+            <!-- @FUNCTIONALITY: 3D wickets with wood grain texture and metallic stumps using Three.js -->
+            <div id="wickets-3d" class="hidden">
+                <!-- Wickets placeholder - implement with Three.js -->
+            </div>
+            
+            <!-- Hero Content Overlay -->
+            <div class="relative z-20 max-w-4xl mx-auto px-6">
+                <h1 class="font-montserrat font-extrabold text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight">
+                    <span class="bg-gradient-to-r from-cricket-red via-golden-light to-spotlight-white bg-clip-text text-transparent">
+                        Master Your
+                    </span>
+                    <br>
+                    <span class="text-golden-light animate-glow">Cricket Game</span>
+                </h1>
+                
+                <p class="font-opensans font-medium text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Premium cricket academies and state-of-the-art facilities. Book your training sessions with India's top coaches.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <button class="magnetic-hover bg-gradient-to-r from-cricket-red to-cricket-red-dark px-8 py-4 rounded-full font-montserrat font-bold text-lg text-spotlight-white shadow-lg" 
+                            data-event="click:handleBooking">
+                        <i class="fas fa-calendar-plus mr-3"></i>
+                        Book Your Slot
+                    </button>
+                    <button class="magnetic-hover glass-effect px-8 py-4 rounded-full font-montserrat font-bold text-lg text-golden-light border border-golden-light">
+                        <i class="fas fa-play mr-3"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Live Stats Ticker -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 glass-effect rounded-full px-8 py-3">
+                <div class="flex items-center space-x-8 text-sm font-opensans font-medium">
+                    <div class="text-center">
+                        <div class="text-golden-light font-bold text-lg" data-bind="stats.bookingsThisMonth">1,248+</div>
+                        <div class="text-gray-300">Bookings This Month</div>
+                    </div>
+                    <div class="w-px h-8 bg-gray-500"></div>
+                    <div class="text-center">
+                        <div class="text-golden-light font-bold text-lg" data-bind="stats.activeFacilities">47</div>
+                        <div class="text-gray-300">Active Facilities</div>
+                    </div>
+                    <div class="w-px h-8 bg-gray-500"></div>
+                    <div class="text-center">
+                        <div class="text-golden-light font-bold text-lg" data-bind="stats.expertCoaches">120+</div>
+                        <div class="text-gray-300">Expert Coaches</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Interface Section -->
+    <section id="booking" class="py-20 bg-gradient-to-b from-deep-charcoal to-charcoal-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat font-extrabold text-4xl md:text-6xl mb-6">
+                    <span class="bg-gradient-to-r from-golden-light to-cricket-red bg-clip-text text-transparent">
+                        Book Your Session
+                    </span>
+                </h2>
+                <p class="font-opensans font-medium text-xl text-gray-300 max-w-2xl mx-auto">
+                    Choose your preferred academy, select your time slot, and start your journey to cricket excellence.
+                </p>
+            </div>
+            
+            <!-- Booking Calendar Interface -->
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-effect rounded-3xl p-8 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Academy Selection -->
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl text-golden-light mb-6">Select Academy</h3>
+                            <!-- @MAP: academies.map(academy => ( -->
+                            <div class="space-y-4" data-mock="true">
+                                <div class="facility-card bg-charcoal-light rounded-xl p-6 border border-gray-700 hover:border-golden-light transition-all cursor-pointer relative overflow-hidden">
+                                    <div class="player-silhouette absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0">
+                                        <i class="fas fa-running text-golden-light text-2xl"></i>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-montserrat font-bold text-lg text-spotlight-white" data-bind="academy.name">Elite Cricket Academy</h4>
+                                            <p class="font-opensans text-gray-300" data-bind="academy.location">Mumbai, Maharashtra</p>
+                                            <div class="flex items-center mt-2">
+                                                <div class="flex text-golden-light text-sm">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <span class="ml-2 text-gray-300 text-sm" data-bind="academy.rating">4.9 (234 reviews)</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-cricket-red font-bold text-xl" data-bind="academy.price">₹2,500</div>
+                                            <div class="text-gray-400 text-sm">per session</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="facility-card bg-charcoal-light rounded-xl p-6 border border-gray-700 hover:border-golden-light transition-all cursor-pointer relative overflow-hidden">
+                                    <div class="player-silhouette absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0">
+                                        <i class="fas fa-running text-golden-light text-2xl"></i>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-montserrat font-bold text-lg text-spotlight-white" data-bind="academy.name">Champions Cricket Hub</h4>
+                                            <p class="font-opensans text-gray-300" data-bind="academy.location">Delhi, NCR</p>
+                                            <div class="flex items-center mt-2">
+                                                <div class="flex text-golden-light text-sm">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star-half-alt"></i>
+                                                </div>
+                                                <span class="ml-2 text-gray-300 text-sm" data-bind="academy.rating">4.7 (189 reviews)</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-cricket-red font-bold text-xl" data-bind="academy.price">₹3,000</div>
+                                            <div class="text-gray-400 text-sm">per session</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <!-- Time Slot Selection -->
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl text-golden-light mb-6">Available Slots</h3>
+                            <div class="grid grid-cols-3 gap-3 mb-6">
+                                <!-- @MAP: timeSlots.map(slot => ( -->
+                                <div class="booking-slot available bg-charcoal-light border border-gray-600 rounded-lg p-3 text-center cursor-pointer hover:border-golden-light transition-all" data-mock="true">
+                                    <div class="font-montserrat font-bold text-sm text-golden-light" data-bind="slot.time">09:00</div>
+                                    <div class="font-opensans text-xs text-gray-300" data-bind="slot.period">AM</div>
+                                </div>
+                                <div class="booking-slot available bg-charcoal-light border border-gray-600 rounded-lg p-3 text-center cursor-pointer hover:border-golden-light transition-all">
+                                    <div class="font-montserrat font-bold text-sm text-golden-light">11:00</div>
+                                    <div class="font-opensans text-xs text-gray-300">AM</div>
+                                </div>
+                                <div class="bg-gray-800 border border-gray-700 rounded-lg p-3 text-center cursor-not-allowed opacity-50">
+                                    <div class="font-montserrat font-bold text-sm text-gray-500">01:00</div>
+                                    <div class="font-opensans text-xs text-gray-500">PM</div>
+                                </div>
+                                <div class="booking-slot available bg-charcoal-light border border-gray-600 rounded-lg p-3 text-center cursor-pointer hover:border-golden-light transition-all">
+                                    <div class="font-montserrat font-bold text-sm text-golden-light">03:00</div>
+                                    <div class="font-opensans text-xs text-gray-300">PM</div>
+                                </div>
+                                <div class="booking-slot available bg-charcoal-light border border-gray-600 rounded-lg p-3 text-center cursor-pointer hover:border-golden-light transition-all">
+                                    <div class="font-montserrat font-bold text-sm text-golden-light">05:00</div>
+                                    <div class="font-opensans text-xs text-gray-300">PM</div>
+                                </div>
+                                <div class="booking-slot available bg-charcoal-light border border-gray-600 rounded-lg p-3 text-center cursor-pointer hover:border-golden-light transition-all">
+                                    <div class="font-montserrat font-bold text-sm text-golden-light">07:00</div>
+                                    <div class="font-opensans text-xs text-gray-300">PM</div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                            
+                            <!-- Date Picker -->
+                            <div class="mb-6">
+                                <label class="block font-montserrat font-bold text-sm text-golden-light mb-2">Select Date</label>
+                                <input type="date" class="w-full bg-charcoal-light border border-gray-600 rounded-lg px-4 py-3 text-spotlight-white font-opensans focus:border-golden-light focus:outline-none transition-colors" data-mock="true">
+                            </div>
+                            
+                            <!-- Booking Button -->
+                            <button class="w-full magnetic-hover bg-gradient-to-r from-cricket-red to-cricket-red-dark px-6 py-4 rounded-xl font-montserrat font-bold text-lg text-spotlight-white shadow-lg" 
+                                    data-event="click:handleBookingSubmit" data-implementation="Should validate form and process booking">
+                                <i class="fas fa-check-circle mr-3"></i>
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Facilities Section -->
+    <section id="facilities" class="py-20 bg-charcoal-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat font-extrabold text-4xl md:text-6xl mb-6">
+                    <span class="bg-gradient-to-r from-cricket-red to-golden-light bg-clip-text text-transparent">
+                        World-Class Facilities
+                    </span>
+                </h2>
+                <p class="font-opensans font-medium text-xl text-gray-300 max-w-2xl mx-auto">
+                    Train with professional equipment and experienced coaches in state-of-the-art cricket facilities.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: facilities.map(facility => ( -->
+                <div class="facility-card glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300 group relative" data-mock="true">
+                    <!-- Cricket nets training facility with professional equipment -->
+                    <div class="aspect-video bg-cover bg-center relative" 
+                         style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600');">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-cricket-red text-spotlight-white px-3 py-1 rounded-full text-sm font-montserrat font-bold">Premium</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-montserrat font-bold text-xl text-spotlight-white mb-2" data-bind="facility.name">Professional Cricket Nets</h3>
+                        <p class="font-opensans text-gray-300 mb-4" data-bind="facility.description">High-quality synthetic turf nets with bowling machines and video analysis systems.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span class="text-sm font-opensans" data-bind="facility.duration">60 min</span>
+                                </div>
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-users mr-1"></i>
+                                    <span class="text-sm font-opensans" data-bind="facility.capacity">1-6 players</span>
+                                </div>
+                            </div>
+                            <div class="text-cricket-red font-montserrat font-bold text-lg" data-bind="facility.price">₹2,000</div>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-cricket-red to-cricket-red-dark text-spotlight-white py-3 rounded-lg font-montserrat font-bold hover:shadow-lg transition-all" 
+                                data-event="click:handleFacilityBooking">
+                            Book Now
+                        </button>
+                    </div>
+                    
+                    <!-- Player Silhouette Animation -->
+                    <div class="player-silhouette absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                        <i class="fas fa-running text-golden-light text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="facility-card glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300 group relative">
+                    <!-- Indoor cricket coaching session with professional trainer -->
+                    <div class="aspect-video bg-cover bg-center relative" 
+                         style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600');">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-golden-light text-deep-charcoal px-3 py-1 rounded-full text-sm font-montserrat font-bold">Popular</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-montserrat font-bold text-xl text-spotlight-white mb-2">Personal Coaching</h3>
+                        <p class="font-opensans text-gray-300 mb-4">One-on-one sessions with certified coaches focusing on technique and strategy.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span class="text-sm font-opensans">90 min</span>
+                                </div>
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-user mr-1"></i>
+                                    <span class="text-sm font-opensans">1-on-1</span>
+                                </div>
+                            </div>
+                            <div class="text-cricket-red font-montserrat font-bold text-lg">₹5,000</div>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-cricket-red to-cricket-red-dark text-spotlight-white py-3 rounded-lg font-montserrat font-bold hover:shadow-lg transition-all" 
+                                data-event="click:handleFacilityBooking">
+                            Book Now
+                        </button>
+                    </div>
+                    
+                    <div class="player-silhouette absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                        <i class="fas fa-running text-golden-light text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="facility-card glass-effect rounded-2xl overflow-hidden hover:scale-105 transition-transform duration-300 group relative">
+                    <!-- Cricket bowling machine practice setup -->
+                    <div class="aspect-video bg-cover bg-center relative" 
+                         style="background-image: url('https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600');">
+                        <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-cricket-red text-spotlight-white px-3 py-1 rounded-full text-sm font-montserrat font-bold">Advanced</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-montserrat font-bold text-xl text-spotlight-white mb-2">Bowling Machine Training</h3>
+                        <p class="font-opensans text-gray-300 mb-4">Advanced bowling machines with variable speed and spin settings for intensive practice.</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span class="text-sm font-opensans">45 min</span>
+                                </div>
+                                <div class="flex items-center text-golden-light">
+                                    <i class="fas fa-users mr-1"></i>
+                                    <span class="text-sm font-opensans">1-4 players</span>
+                                </div>
+                            </div>
+                            <div class="text-cricket-red font-montserrat font-bold text-lg">₹1,500</div>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-cricket-red to-cricket-red-dark text-spotlight-white py-3 rounded-lg font-montserrat font-bold hover:shadow-lg transition-all" 
+                                data-event="click:handleFacilityBooking">
+                            Book Now
+                        </button>
+                    </div>
+                    
+                    <div class="player-silhouette absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                        <i class="fas fa-running text-golden-light text-3xl"></i>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Statistics Dashboard -->
+    <section class="py-20 bg-deep-charcoal">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat font-extrabold text-4xl md:text-6xl mb-6">
+                    <span class="bg-gradient-to-r from-golden-light to-cricket-red bg-clip-text text-transparent">
+                        Live Statistics
+                    </span>
+                </h2>
+                <p class="font-opensans font-medium text-xl text-gray-300">
+                    Real-time data from our network of premium cricket facilities across India.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- @MAP: statistics.map(stat => ( -->
+                <div class="glass-effect rounded-2xl p-8 text-center group hover:scale-105 transition-transform" data-mock="true">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cricket-red to-cricket-red-dark rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce-gentle">
+                        <i class="fas fa-calendar-check text-spotlight-white text-2xl"></i>
+                    </div>
+                    <div class="font-montserrat font-extrabold text-4xl text-golden-light mb-2 animate-pulse-slow" data-bind="stat.value">15,847</div>
+                    <div class="font-opensans font-medium text-gray-300" data-bind="stat.label">Total Bookings</div>
+                    <div class="font-opensans text-sm text-cricket-red mt-1" data-bind="stat.change">+12% this month</div>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-golden-light to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce-gentle">
+                        <i class="fas fa-building text-deep-charcoal text-2xl"></i>
+                    </div>
+                    <div class="font-montserrat font-extrabold text-4xl text-golden-light mb-2 animate-pulse-slow">47</div>
+                    <div class="font-opensans font-medium text-gray-300">Active Facilities</div>
+                    <div class="font-opensans text-sm text-cricket-red mt-1">+3 new this week</div>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cricket-red to-cricket-red-dark rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce-gentle">
+                        <i class="fas fa-user-tie text-spotlight-white text-2xl"></i>
+                    </div>
+                    <div class="font-montserrat font-extrabold text-4xl text-golden-light mb-2 animate-pulse-slow">128</div>
+                    <div class="font-opensans font-medium text-gray-300">Expert Coaches</div>
+                    <div class="font-opensans text-sm text-cricket-red mt-1">Certified professionals</div>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-8 text-center group hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 bg-gradient-to-br from-golden-light to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce-gentle">
+                        <i class="fas fa-star text-deep-charcoal text-2xl"></i>
+                    </div>
+                    <div class="font-montserrat font-extrabold text-4xl text-golden-light mb-2 animate-pulse-slow">4.9</div>
+                    <div class="font-opensans font-medium text-gray-300">Average Rating</div>
+                    <div class="font-opensans text-sm text-cricket-red mt-1">From 5,000+ reviews</div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal-light py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-cricket-red rounded-full flex items-center justify-center">
+                            <i class="fas fa-baseball-ball text-spotlight-white text-lg"></i>
+                        </div>
+                        <span class="font-montserrat font-extrabold text-2xl text-golden-light">SayHowzzat</span>
+                    </div>
+                    <p class="font-opensans text-gray-300 mb-4">India's premier cricket academy booking platform. Train with the best, become the best.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-cricket-red rounded-full flex items-center justify-center text-spotlight-white hover:bg-cricket-red-dark transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-cricket-red rounded-full flex items-center justify-center text-spotlight-white hover:bg-cricket-red-dark transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-cricket-red rounded-full flex items-center justify-center text-spotlight-white hover:bg-cricket-red-dark transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-montserrat font-bold text-lg text-golden-light mb-4">Quick Links</h4>
+                    <ul class="space-y-2 font-opensans text-gray-300">
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Find Academies</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Book Sessions</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Coach Profiles</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Facilities</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-montserrat font-bold text-lg text-golden-light mb-4">Support</h4>
+                    <ul class="space-y-2 font-opensans text-gray-300">
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-golden-light transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-montserrat font-bold text-lg text-golden-light mb-4">Newsletter</h4>
+                    <p class="font-opensans text-gray-300 mb-4">Get the latest updates on new facilities and exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Enter your email" class="flex-1 bg-deep-charcoal border border-gray-600 rounded-l-lg px-4 py-2 text-spotlight-white font-opensans focus:border-golden-light focus:outline-none" data-mock="true">
+                        <button class="bg-cricket-red hover:bg-cricket-red-dark px-6 py-2 rounded-r-lg text-spotlight-white font-montserrat font-bold transition-colors" 
+                                data-event="click:handleNewsletterSignup">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="font-opensans text-gray-400">© 2024 SayHowzzat. All rights reserved. Made with ❤️ for cricket enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: Implement Three.js 3D cricket ball and wickets animation
+        // TODO: Implement particles.js for dynamic background
+        // TODO: Implement water splash effect using Canvas API or Lottie
+        // TODO: Add realistic physics for ball impact and bails flying
+        // TODO: Implement booking system with backend integration
+        // TODO: Add form validation and error handling
+        // TODO: Implement real-time statistics updates
+        // TODO: Add mobile touch optimizations
+        
+        (function() {
+            // Ball impact animation trigger
+            const cricketBall = document.getElementById('cricket-ball-3d');
+            const splashContainer = document.getElementById('splash-container');
+            
+            cricketBall.addEventListener('click', function() {
+                // @FUNCTIONALITY: Trigger 3D impact animation with flying bails
+                // @STATE: Update ballAnimation = true, impactTriggered = true
+                this.classList.add('animate-shake');
+                
+                // Create splash droplets effect
+                createSplashEffect();
+                
+                setTimeout(() => {
+                    this.classList.remove('animate-shake');
+                }, 500);
+            });
+            
+            function createSplashEffect() {
+                // @FUNCTIONALITY: Generate water droplets using Canvas API
+                for (let i = 0; i < 12; i++) {
+                    const droplet = document.createElement('div');
+                    droplet.className = 'absolute w-3 h-3 bg-golden-light rounded-full animate-ping';
+                    droplet.style.left = Math.random() * 100 + '%';
+                    droplet.style.top = Math.random() * 100 + '%';
+                    droplet.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    splashContainer.appendChild(droplet);
+                    
+                    setTimeout(() => {
+                        droplet.remove();
+                    }, 1000);
+                }
+            }
+            
+            // Magnetic cursor effect for buttons
+            const magneticElements = document.querySelectorAll('.magnetic-hover');
+            
+            magneticElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Booking slot availability pulsing
+            const availableSlots = document.querySelectorAll('.booking-slot.available');
+            availableSlots.forEach(slot => {
+                slot.addEventListener('click', function() {
+                    // @FUNCTIONALITY: Handle slot selection and booking logic
+                    document.querySelectorAll('.booking-slot').forEach(s => s.classList.remove('border-golden-light', 'bg-golden-light', 'text-deep-charcoal'));
+                    this.classList.add('border-golden-light', 'bg-golden-light', 'text-deep-charcoal');
+                });
+            });
+            
+            // Live statistics animation
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current).toLocaleString();
+                }, 20);
+            }
+            
+            // Initialize statistics animation on scroll
+            const statisticsSection = document.querySelector('#statistics');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // @FUNCTIONALITY: Animate live statistics counters
+                        const counters = entry.target.querySelectorAll('[data-bind*="stat.value"]');
+                        counters.forEach(counter => {
+                            const target = parseInt(counter.textContent.replace(/,/g, ''));
+                            animateCounter(counter, target);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            if (statisticsSection) {
+                observer.observe(statisticsSection);
+            }
+        })();
+    </script>
+</body>
+</html>

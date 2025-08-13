@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayHowzzat - Premium Cricket Bowling Machine Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#FF8C00',
+                        'brand-yellow': '#FFD700',
+                        'brand-blue': '#1E293B',
+                        'brand-navy': '#0F172A',
+                        'electric-blue': '#3B82F6'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'opensans': ['Open Sans', 'sans-serif']
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .cricket-ball {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #ff4444, #cc0000);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.3);
+        }
+        
+        .cricket-ball::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 45%;
+            right: 45%;
+            bottom: 10%;
+            border: 2px solid #fff;
+            border-radius: 50% 0;
+            transform: rotate(45deg);
+        }
+        
+        .cricket-ball::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 45%;
+            right: 45%;
+            bottom: 10%;
+            border: 2px solid #fff;
+            border-radius: 0 50%;
+            transform: rotate(-45deg);
+        }
+        
+        .cricket-ball:hover {
+            transform: scale(1.1) rotate(45deg);
+            box-shadow: 0 20px 50px rgba(255, 68, 68, 0.5);
+        }
+        
+        .droplet {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #3B82F6;
+            border-radius: 50%;
+            opacity: 0;
+            animation: splash 2s ease-out;
+        }
+        
+        @keyframes splash {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(0) translateY(-100px); }
+        }
+        
+        .particle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .magnetic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FF8C00, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #FF8C00;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-brand-navy via-brand-blue to-slate-900 text-white font-opensans overflow-x-hidden">
+
+    <!-- Particle Background -->
+    <div id="particles-js" class="particle-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glassmorphism">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <!-- SayHowzzat logo with bull mascot placeholder -->
+                    <div class="w-12 h-12 bg-brand-orange rounded-lg flex items-center justify-center">
+                        <i class="fas fa-bullhorn text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-montserrat font-extrabold gradient-text">SayHowzzat</h1>
+                        <p class="text-xs text-gray-300">Cricket Academy</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#pricing" class="hover:text-brand-yellow transition-colors">Pricing</a>
+                    <a href="#features" class="hover:text-brand-yellow transition-colors">Features</a>
+                    <a href="#contact" class="hover:text-brand-yellow transition-colors">Contact</a>
+                    <a href="https://wa.me/918013088898" class="magnetic-btn bg-brand-orange px-6 py-2 rounded-full text-white font-semibold">
+                        <i class="fab fa-whatsapp mr-2"></i>Book Now
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-white">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Cricket Ball -->
+    <section class="relative min-h-screen flex items-center justify-center px-6">
+        <div class="container mx-auto text-center relative z-10">
+            <div class="mb-8">
+                <div class="cricket-ball mx-auto mb-8" id="cricketBall"></div>
+                <h1 class="text-5xl md:text-7xl font-montserrat font-extrabold mb-6">
+                    <span class="gradient-text">Master Your</span><br>
+                    <span class="text-white">Cricket Skills</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Experience world-class bowling machine training with speeds up to 160 km/h. 
+                    Perfect your technique with our premium cricket academy.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="magnetic-btn bg-gradient-to-r from-brand-orange to-brand-yellow px-8 py-4 rounded-full text-brand-navy font-bold text-lg">
+                        Book Your Session
+                    </button>
+                    <button class="glassmorphism px-8 py-4 rounded-full text-white font-semibold border border-white/20">
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Live Stats Ticker -->
+            <div class="glassmorphism rounded-2xl p-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl font-bold gradient-text" data-mock="true">1,248+</div>
+                        <div class="text-gray-300">Bookings This Month</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text" data-mock="true">160</div>
+                        <div class="text-gray-300">Max Speed (km/h)</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text" data-mock="true">95%</div>
+                        <div class="text-gray-300">Customer Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-montserrat font-extrabold mb-4">
+                    <span class="gradient-text">Bowling Machine</span> Sessions
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Choose from our flexible pricing options for single sessions or membership packages
+                </p>
+            </div>
+
+            <!-- Single Sessions -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-montserrat font-bold mb-8 text-center gradient-text">Single Sessions (Outdoor)</h3>
+                <div class="glassmorphism rounded-3xl p-8 max-w-4xl mx-auto">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-white/20">
+                                    <th class="text-left py-4 px-6 font-montserrat font-bold text-brand-yellow">Charges*</th>
+                                    <th class="text-center py-4 px-6 font-montserrat font-bold text-brand-yellow">No. of Overs</th>
+                                    <th class="text-center py-4 px-6 font-montserrat font-bold text-brand-yellow">Amount for Session</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-lg">
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-6 font-bold">₹300</td>
+                                    <td class="py-4 px-6 text-center">5 Overs</td>
+                                    <td class="py-4 px-6 text-center font-bold text-brand-orange">₹150</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-6 font-bold">₹500</td>
+                                    <td class="py-4 px-6 text-center">10 Overs</td>
+                                    <td class="py-4 px-6 text-center font-bold text-brand-orange">₹250</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-6 font-bold">₹700</td>
+                                    <td class="py-4 px-6 text-center">20 Overs</td>
+                                    <td class="py-4 px-6 text-center font-bold text-brand-orange">₹350</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-6 font-bold">₹900</td>
+                                    <td class="py-4 px-6 text-center">30 Overs</td>
+                                    <td class="py-4 px-6 text-center font-bold text-brand-orange">₹450</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-6 font-bold">₹1100</td>
+                                    <td class="py-4 px-6 text-center">40 Overs</td>
+                                    <td class="py-4 px-6 text-center font-bold text-brand-orange">₹550</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <p class="text-brand-yellow font-semibold">RS. 100 EXTRA FOR SHARING AT BOWLING MACHINE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Membership Packages -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-montserrat font-bold mb-8 text-center gradient-text">Bowling Machine Membership</h3>
+                <div class="glassmorphism rounded-3xl p-8 max-w-6xl mx-auto">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-white/20">
+                                    <th class="text-left py-4 px-4 font-montserrat font-bold text-brand-yellow">Charges*</th>
+                                    <th class="text-center py-4 px-4 font-montserrat font-bold text-brand-yellow">No. of Overs</th>
+                                    <th class="text-center py-4 px-4 font-montserrat font-bold text-brand-yellow">Amount for 30 Sessions</th>
+                                    <th class="text-center py-4 px-4 font-montserrat font-bold text-brand-yellow">Discounted Rates</th>
+                                    <th class="text-center py-4 px-4 font-montserrat font-bold text-brand-yellow">Money Saved</th>
+                                    <th class="text-center py-4 px-4 font-montserrat font-bold text-brand-yellow">Validity</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-lg">
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-4 font-bold">₹150</td>
+                                    <td class="py-4 px-4 text-center">5 Overs</td>
+                                    <td class="py-4 px-4 text-center">₹4500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-brand-orange">₹2500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-green-400">₹2000</td>
+                                    <td class="py-4 px-4 text-center">120 Days</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-4 font-bold">₹250</td>
+                                    <td class="py-4 px-4 text-center">10 Overs</td>
+                                    <td class="py-4 px-4 text-center">₹7500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-brand-orange">₹4000</td>
+                                    <td class="py-4 px-4 text-center font-bold text-green-400">₹3500</td>
+                                    <td class="py-4 px-4 text-center">120 Days</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-4 font-bold">₹350</td>
+                                    <td class="py-4 px-4 text-center">20 Overs</td>
+                                    <td class="py-4 px-4 text-center">₹10500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-brand-orange">₹6000</td>
+                                    <td class="py-4 px-4 text-center font-bold text-green-400">₹4500</td>
+                                    <td class="py-4 px-4 text-center">120 Days</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-4 font-bold">₹450</td>
+                                    <td class="py-4 px-4 text-center">30 Overs</td>
+                                    <td class="py-4 px-4 text-center">₹13500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-brand-orange">₹7500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-green-400">₹6000</td>
+                                    <td class="py-4 px-4 text-center">120 Days</td>
+                                </tr>
+                                <tr class="pricing-card rounded-lg">
+                                    <td class="py-4 px-4 font-bold">₹550</td>
+                                    <td class="py-4 px-4 text-center">40 Overs</td>
+                                    <td class="py-4 px-4 text-center">₹16500</td>
+                                    <td class="py-4 px-4 text-center font-bold text-brand-orange">₹9000</td>
+                                    <td class="py-4 px-4 text-center font-bold text-green-400">₹7500</td>
+                                    <td class="py-4 px-4 text-center">120 Days</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Booking Options -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <div class="glassmorphism rounded-3xl p-8 text-center">
+                    <div class="text-6xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-montserrat font-bold mb-4 gradient-text">Game On! More Players, More Fun</h3>
+                    <p class="text-gray-300 mb-6">
+                        Play Solo - Pay (XYZ) Choose Your Package<br>
+                        Add a Buddy - They Pay Just 100/-<br>
+                        Add another & another each pays only 50/-!
+                    </p>
+                    <button class="magnetic-btn bg-brand-orange px-6 py-3 rounded-full text-white font-semibold">
+                        Calculate Savings
+                    </button>
+                </div>
+                
+                <div class="glassmorphism rounded-3xl p-8 text-center">
+                    <div class="text-6xl mb-4">👥</div>
+                    <h3 class="text-2xl font-montserrat font-bold mb-4 gradient-text">More Friends = More Fun, More Savings!</h3>
+                    <p class="text-gray-300 mb-6">
+                        Group discounts available for teams and cricket clubs. 
+                        The more players you bring, the more everyone saves!
+                    </p>
+                    <button class="magnetic-btn bg-electric-blue px-6 py-3 rounded-full text-white font-semibold">
+                        Group Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-montserrat font-extrabold mb-4">
+                    <span class="gradient-text">Bowling Machine</span> Details
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    State-of-the-art equipment for professional cricket training
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Professional cricket bowling machine setup in indoor facility -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Professional cricket bowling machine" 
+                         class="rounded-3xl shadow-2xl w-full h-auto" />
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-brand-orange rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-tachometer-alt text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-montserrat font-bold">Speed Up to 160 km/h</h3>
+                        </div>
+                        <p class="text-gray-300">Professional-grade bowling machine with variable speed settings for all skill levels.</p>
+                    </div>
+
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-brand-yellow rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-bowling-ball text-brand-navy text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-montserrat font-bold">Twin Balls Feature</h3>
+                        </div>
+                        <p class="text-gray-300">Continuous bowling action with twin ball mechanism for uninterrupted practice sessions.</p>
+                    </div>
+
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-electric-blue rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-sliders-h text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-montserrat font-bold">Easy Line & Length Change</h3>
+                        </div>
+                        <p class="text-gray-300">Simple lever system to adjust bowling line and length for varied practice scenarios.</p>
+                    </div>
+
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-random text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-montserrat font-bold">Random & Match Practice Mode</h3>
+                        </div>
+                        <p class="text-gray-300">Advanced modes including random deliveries and match-simulation practice options.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="mt-16 grid md:grid-cols-3 gap-8">
+                <div class="text-center glassmorphism rounded-2xl p-8">
+                    <div class="text-5xl mb-4">🏏</div>
+                    <h3 class="text-xl font-montserrat font-bold mb-4">World Class Machine</h3>
+                    <p class="text-gray-300">Professional-grade equipment used by international cricketers worldwide.</p>
+                </div>
+                
+                <div class="text-center glassmorphism rounded-2xl p-8">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h3 class="text-xl font-montserrat font-bold mb-4">Non-refundable Payment</h3>
+                    <p class="text-gray-300">Amount once paid is non-refundable. Secure your slots with advance booking.</p>
+                </div>
+                
+                <div class="text-center glassmorphism rounded-2xl p-8">
+                    <div class="text-5xl mb-4">📅</div>
+                    <h3 class="text-xl font-montserrat font-bold mb-4">Advanced Booking</h3>
+                    <p class="text-gray-300">Time slots to be booked in advance as per availability. Book now to secure your spot!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-montserrat font-extrabold mb-4">
+                    <span class="gradient-text">Get In Touch</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Ready to take your cricket skills to the next level? Contact us today!
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="glassmorphism rounded-3xl p-8 mb-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-montserrat font-bold mb-6 gradient-text">Location</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-brand-orange text-xl mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Opposite HDFC Bank</p>
+                                        <p class="text-gray-300">Jindal Chowk, Hisar</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-brand-yellow text-xl mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">+91 80130 88898</p>
+                                        <p class="text-gray-300">WhatsApp Available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-montserrat font-bold mb-6 gradient-text">Social Media</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fab fa-youtube text-red-500 text-xl mr-4"></i>
+                                    <span>@sayhowzzat</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fab fa-facebook text-blue-500 text-xl mr-4"></i>
+                                    <span>@sayhowzzat</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fab fa-instagram text-pink-500 text-xl mr-4"></i>
+                                    <span>@sayhowzzat</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <a href="https://wa.me/918013088898" class="magnetic-btn glassmorphism rounded-2xl p-6 text-center hover:bg-green-500/20 transition-all">
+                        <i class="fab fa-whatsapp text-3xl text-green-500 mb-4"></i>
+                        <h3 class="font-montserrat font-bold">WhatsApp</h3>
+                        <p class="text-gray-300">Quick Booking</p>
+                    </a>
+                    
+                    <button class="magnetic-btn glassmorphism rounded-2xl p-6 text-center hover:bg-brand-orange/20 transition-all">
+                        <i class="fas fa-calendar-alt text-3xl text-brand-orange mb-4"></i>
+                        <h3 class="font-montserrat font-bold">Book Session</h3>
+                        <p class="text-gray-300">Check Availability</p>
+                    </button>
+                    
+                    <button class="magnetic-btn glassmorphism rounded-2xl p-6 text-center hover:bg-brand-yellow/20 transition-all">
+                        <i class="fas fa-gift text-3xl text-brand-yellow mb-4"></i>
+                        <h3 class="font-montserrat font-bold">Membership</h3>
+                        <p class="text-gray-300">Save More</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-10 h-10 bg-brand-orange rounded-lg flex items-center justify-center">
+                        <i class="fas fa-bullhorn text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-montserrat font-extrabold gradient-text">SayHowzzat</h1>
+                        <p class="text-xs text-gray-400">Cricket Academy</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">&copy; 2024 SayHowzzat Cricket Academy. All rights reserved.</p>
+                    <p class="text-sm text-gray-500">Experience world-class cricket training</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle.js Configuration
+        (function() {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ff8c00"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": false,
+                        "anim": {
+                            "enable": false,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 40,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#ff8c00",
+                        "opacity": 0.4,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 6,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "repulse"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 400,
+                            "line_linked": {
+                                "opacity": 1
+                            }
+                        },
+                        "bubble": {
+                            "distance": 400,
+                            "size": 40,
+                            "duration": 2,
+                            "opacity": 8,
+                            "speed": 3
+                        },
+                        "repulse": {
+                            "distance": 200,
+                            "duration": 0.4
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        },
+                        "remove": {
+                            "particles_nb": 2
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+        })();
+
+        // Cricket Ball Splash Effect
+        (function() {
+            const cricketBall = document.getElementById('cricketBall');
+            
+            cricketBall.addEventListener('click', function() {
+                // Create water droplets
+                for (let i = 0; i < 12; i++) {
+                    createDroplet(cricketBall, i);
+                }
+            });
+            
+            function createDroplet(parent, index) {
+                const droplet = document.createElement('div');
+                droplet.className = 'droplet';
+                
+                // Random position around the ball
+                const angle = (index * 30) + Math.random() * 30;
+                const distance = 50 + Math.random() * 100;
+                const x = Math.cos(angle * Math.PI / 180) * distance;
+                const y = Math.sin(angle * Math.PI / 180) * distance;
+                
+                droplet.style.left = `${60 + x}px`;
+                droplet.style.top = `${60 + y}px`;
+                
+                parent.appendChild(droplet);
+                
+                // Remove droplet after animation
+                setTimeout(() => {
+                    if (droplet.parentNode) {
+                        droplet.parentNode.removeChild(droplet);
+                    }
+                }, 2000);
+            }
+        })();
+
+        // Smooth scrolling for navigation links
+        (function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        })();
+
+        // Intersection Observer for animations
+        (function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for fade-in animation
+            document.querySelectorAll('.glassmorphism, .pricing-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        })();
+
+        // TODO: Implement booking system with calendar integration
+        // TODO: Add real-time slot availability checking
+        // TODO: Implement payment gateway integration
+        // TODO: Add membership tracking and validity management
+        // TODO: Implement group booking discount calculator
+        // TODO: Add WhatsApp integration for quick bookings
+    </script>
+</body>
+</html>
